@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+message Empty
+{
+    
+}
+
+message ChannelInfo
+{
+    string server_name = 1;
+    string server_language = 2;
+}
+
+service Channel
+{
+    rpc GetInfo (Empty) returns (ChannelInfo) {}
+    rpc Ping (Empty) returns (Empty) {}
+}

@@ -1,0 +1,14 @@
+@ECHO OFF
+SETLOCAL
+
+SET ROOT_DIR=%~dp0
+SET PROTOBUFS_PATH=%ROOT_DIR%/protobufs
+
+SET PYTHON_OUT_PATH=%ROOT_DIR%../Shared/w_rpc
+
+IF NOT EXIST %PYTHON_OUT_PATH% MKDIR %PYTHON_OUT_PATH%
+
+CALL python -m grpc_tools.protoc -I%PROTOBUFS_PATH% --python_out=%PYTHON_OUT_PATH% --pyi_out=%PYTHON_OUT_PATH% --grpc_python_out=%PYTHON_OUT_PATH% ^
+    %PROTOBUFS_PATH%/channel.proto
+
+PAUSE
